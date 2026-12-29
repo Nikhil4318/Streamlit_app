@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Web App</title>
+  <meta name="description" content="Real-time weather for any city worldwide powered by Open-Meteo." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h2>⚙️ Settings</h2>
+        <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close settings">✕</button>
+      </div>
+
+      <fieldset class="setting-group">
+        <legend>Temperature Unit</legend>
+        <label class="radio-option">
+          <input type="radio" name="unit" value="metric" checked />
+          <span>Celsius (°C)</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="unit" value="imperial" />
+          <span>Fahrenheit (°F)</span>
+        </label>
+      </fieldset>
+
+      <div class="setting-group">
+        <label for="dataSource">Weather Data Source</label>
+        <select id="dataSource" name="dataSource">
+          <option value="Open-Meteo" selected>Open-Meteo</option>
+        </select>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main class="main">
+      <div class="topbar">
+        <button type="button" class="settings-toggle" id="settingsToggle" aria-label="Open settings">
+          <span>⚙️</span> Settings
+        </button>
+      </div>
+
+      <section class="container">
+        <header class="page-header">
+          <h1>🌦️ Weather Web App</h1>
+          <p class="subtitle">Real-time weather for any city worldwide.</p>
+        </header>
+
+        <form id="weatherForm" class="search-card" novalidate>
+          <label for="cityInput">City Name</label>
+          <input
+            type="text"
+            id="cityInput"
+            name="city"
+            value="London"
+            placeholder="e.g., Mumbai, London, Tokyo, New York"
+            autocomplete="off"
+          />
+          <button type="submit" id="submitBtn">Get Weather</button>
+        </form>
+
+        <div id="statusMsg" class="status-msg hidden" role="status" aria-live="polite"></div>
+
+        <section id="weatherResult" class="hidden" aria-live="polite">
+          <div class="weather-hero">
+            <p class="weather-city" id="heroCity"></p>
+            <p class="weather-cond" id="heroCond"></p>
+            <p class="weather-temp" id="heroTemp"></p>
+            <p class="weather-sub" id="heroFeels"></p>
+            <span class="source-badge" id="heroSource"></span>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-label">🌡️ Temperature</span>
+              <span class="metric-value" id="metricTemp"></span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">💧 Humidity</span>
+              <span class="metric-value" id="metricHumidity"></span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">🌬️ Wind Speed</span>
+              <span class="metric-value" id="metricWind"></span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-label">🧭 Pressure</span>
+              <span class="metric-value" id="metricPressure"></span>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

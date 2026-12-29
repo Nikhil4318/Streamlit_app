@@ -10,7 +10,7 @@ __pycache__/
 
 # Local-only Vercel files
 .vercel/
-vercel-app/
+vercel-app/.vercel/
 
 # OS / Editor files
 .DS_Store
