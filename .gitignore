@@ -8,9 +8,9 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 
-# Vercel local metadata
+# Local-only Vercel files
 .vercel/
-vercel-app/.vercel/
+vercel-app/
 
 # OS / Editor files
 .DS_Store
