@@ -1,0 +1,19 @@
+# Python / Virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets / environment
+.env
+.streamlit/secrets.toml
+
+# Vercel local metadata
+.vercel/
+vercel-app/.vercel/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
