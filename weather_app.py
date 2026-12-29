@@ -66,7 +66,7 @@ st.write("Check real-time weather for any city worldwide.")
 with st.sidebar:
     st.header("Settings")
     unit = st.radio("Temperature Unit", ["Celsius (°C)", "Fahrenheit (°F)"])
-    source = st.selectbox("Weather Data Source", ["Auto", "Open-Meteo"])
+    source = st.selectbox("Weather Data Source", ["Open-Meteo"])
 
 is_celsius = unit == "Celsius (°C)"
 temp_unit = "°C" if is_celsius else "°F"
@@ -88,7 +88,7 @@ if st.button("Get Weather", type="primary") or city.strip():
             st.warning(f"City '{city}' not found.")
         elif data != "error":
             st.subheader(f"{data['name']} — {data['condition']}")
-            st.caption(f"Source: {source} (Open-Meteo)")
+            st.caption(f"Source: {source}")
 
             col1, col2, col3, col4 = st.columns(4)
             col1.metric("Temperature", f"{data['temp']:.1f}{temp_unit}", f"Feels like {data['feels_like']:.1f}{temp_unit}")

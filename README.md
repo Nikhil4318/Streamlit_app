@@ -8,6 +8,6 @@ A simple real-time weather web application built with **Python**, **Streamlit**,
 ## Features
 - Search real-time weather for any city worldwide
 - **Temperature Unit:** Celsius (`°C`) and Fahrenheit (`°F`)
-- **Weather Data Source:** `Auto` and `Open-Meteo`
+- **Weather Data Source:** `Open-Meteo`
 - Displays temperature, feels-like temperature, humidity, wind speed, and pressure
 - Clean and beginner-friendly Python code
